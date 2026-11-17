@@ -224,7 +224,7 @@ file for managing this dependency is:
 .. sourcecode:: js
 
    "dependencies": {
-      "kurento-client" : "7.3.0"
+      "kurento-client" : "7.3.1"
    }
 
 At the client side, dependencies are managed using Bower. Take a look to the
@@ -235,7 +235,7 @@ file and pay attention to the following section:
 
    "dependencies": {
       "kurento-utils" : "7.3.0",
-      "kurento-module-pointerdetector": "7.3.0"
+      "kurento-module-pointerdetector": "7.3.1"
    }
 
 .. note::

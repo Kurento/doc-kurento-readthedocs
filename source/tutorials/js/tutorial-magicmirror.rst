@@ -272,7 +272,7 @@ file, as follows:
 .. sourcecode:: js
 
    "dependencies": {
-      "kurento-client": "7.3.0",
+      "kurento-client": "7.3.1",
       "kurento-utils": "7.3.0"
    }
 
