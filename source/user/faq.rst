@@ -255,7 +255,7 @@ To edit the configuration files used in your containers, first you'll need the a
 
 .. code-block:: shell
 
-   docker create --name temp kurento/kurento-media-server:7.3.0
+   docker create --name temp kurento/kurento-media-server:7.4.0
    docker cp temp:/etc/kurento/ ./kurento-files/
    docker rm temp
 
@@ -272,7 +272,7 @@ A `bind-mount <https://docs.docker.com/storage/bind-mounts/>`__ will "inject" yo
 
    docker run -d --name kurento --network host \
        --mount type=bind,src="$PWD/kurento-files/",dst=/etc/kurento/ \
-       kurento/kurento-media-server:7.3.0
+       kurento/kurento-media-server:7.4.0
 
 The equivalent Docker Compose file would look like this:
 
@@ -281,7 +281,7 @@ The equivalent Docker Compose file would look like this:
    version: "3.8"
    services:
      kms:
-       image: kurento/kurento-media-server:7.3.0
+       image: kurento/kurento-media-server:7.4.0
        network_mode: host
        volumes:
          - type: bind
@@ -311,7 +311,7 @@ Then run your container as usual, mounting the volume in the appropriate path:
 
    docker run -d --name kurento --network host \
        --mount type=volume,src=kurento-volume,dst=/etc/kurento/ \
-       kurento/kurento-media-server:7.3.0
+       kurento/kurento-media-server:7.4.0
 
 The equivalent Docker Compose file would look like this:
 
@@ -320,7 +320,7 @@ The equivalent Docker Compose file would look like this:
    version: "3.8"
    services:
      kms:
-       image: kurento/kurento-media-server:7.3.0
+       image: kurento/kurento-media-server:7.4.0
        network_mode: host
        volumes:
          - type: volume
@@ -338,7 +338,7 @@ A ``Dockerfile`` such as this one would be a good enough starting point:
 
 .. code-block:: docker
 
-   FROM kurento/kurento-media-server:7.3.0
+   FROM kurento/kurento-media-server:7.4.0
    COPY ./kurento-files /etc/kurento
 
 Now, build the new image:
@@ -346,12 +346,53 @@ Now, build the new image:
 .. code-block:: shell-session
 
    $ docker build --tag kurento-media-server-custom .
-   Step 1/2 : FROM kurento/kurento-media-server:7.3.0
+   Step 1/2 : FROM kurento/kurento-media-server:7.4.0
    Step 2/2 : COPY ./kurento-files /etc/kurento
    Successfully built 3d2bedb31a9d
    Successfully tagged kurento-media-server-custom
 
 And use your new image "*kurento-media-server-custom*" in place of the original one.
+
+
+
+.. _faq-docker-ulimit:
+
+Which user does Kurento run as? How to set resource limits?
+-----------------------------------------------------------
+
+By default, the Docker image runs Kurento Media Server as *root*, as **PID 1** of the container (the entrypoint script replaces itself with the media server, with ``exec``). Overriding the user with ``docker run --user`` is not supported, because the entrypoint script needs to edit files under ``/etc``. Instead, set the environment variable ``KMS_UID`` to run Kurento with the unprivileged *kurento* user, which gets that numeric user and group ID:
+
+.. code-block:: shell
+
+   docker run -d --name kurento --network host \
+       -e KMS_UID=1234 \
+       kurento/kurento-media-server:7.4.0
+
+Since Kurento 7.4.0, the user is changed with ``setpriv`` instead of ``runuser``, so Kurento is also PID 1 when ``KMS_UID`` is used, and **the resource limits of the container are respected**. Before 7.4.0, setting ``KMS_UID`` made Kurento run as a child process and the soft limit of open files (*nofile*) from Docker was replaced with a different one.
+
+To raise the limits of open files, use the tool-specific mechanisms of your container runtime, for example:
+
+.. code-block:: shell
+
+   docker run -d --name kurento --network host \
+       --ulimit nofile=65536:65536 \
+       -e KMS_UID=1234 \
+       kurento/kurento-media-server:7.4.0
+
+The equivalent Docker Compose file would look like this:
+
+.. code-block:: yaml
+
+   services:
+     kms:
+       image: kurento/kurento-media-server:7.4.0
+       network_mode: host
+       environment:
+         KMS_UID: "1234"
+       ulimits:
+         nofile:
+           soft: 65536
+           hard: 65536
 
 
 

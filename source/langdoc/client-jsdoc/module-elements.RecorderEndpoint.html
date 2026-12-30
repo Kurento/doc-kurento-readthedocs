@@ -522,6 +522,85 @@
         </tr>
 
     
+
+        <tr>
+            
+                <td class="name"><code>videoCodec</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">module:elements/complexTypes.RecorderVideoCodec</span>
+
+
+            
+            </td>
+
+            
+                <td class="attributes">
+                
+                    &lt;optional><br>
+                
+
+                
+                </td>
+            
+
+            
+
+            <td class="description last">Selects the video codec that will be stored in the recording file, 
+ independently of the container chosen with <code>mediaProfile</code>.
+ <p>
+   If this parameter is not provided (or if it is <code>DEFAULT</code>), the
+   server applies its default behavior, which currently is to use the default
+   codec of the container: H264 for MP4 and MKV, VP8 for WEBM. The
+   <code>_VIDEO_ONLY</code> profiles behave like their full counterparts, and
+   <code>_AUDIO_ONLY</code> profiles ignore this parameter, because they do 
+   not
+   store any video. The value <code>DEFAULT</code> is valid with every 
+   profile.
+ </p>
+ <p>These are the valid combinations of container and codec:</p>
+ <table>
+   <caption>Valid combinations of container and video codec</caption>
+   <tr><th>Container</th><th>H264</th><th>H265</th><th>VP8</th><th>VP9</th><th>AV1</th></tr>
+   <tr><td>MP4</td><td>yes</td><td>yes</td><td>no</td><td>no</td><td>yes</td></tr>
+   <tr><td>MKV</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
+   <tr><td>WEBM</td><td>no</td><td>no</td><td>yes</td><td>yes</td><td>yes</td></tr>
+   <tr><td>FLV, JPEG_VIDEO_ONLY, KURENTO_SPLIT_RECORDER</td><td 
+   colspan='5'>the parameter is not supported</td></tr>
+ </table>
+ <p>
+   VP9 is not supported in MP4: use WEBM or MKV to record VP9.
+ </p>
+ <p>
+   Requesting an invalid combination makes the constructor fail with a
+   <code>MEDIA_OBJECT_ILLEGAL_PARAM_ERROR</code> error.
+ </p>
+ <p>
+   If the codec of the incoming media is the same as <code>videoCodec</code>,
+   video is stored as-is, without being decoded or encoded again
+   (<i>passthrough</i>). Otherwise, the media is transcoded to the requested
+   codec, which incurs in noticeable CPU load.
+ </p>
+ <p>
+   H265 is stored in the <code>hvc1</code> format, which can be played by 
+   Safari
+   and QuickTime. Be aware that H265 is subject to patent licensing, and that
+   transcoding to H265 requires the x265 encoder to be available in the media
+   server.
+ </p>
+ <p>
+   <strong>NOTE:</strong> This parameter requires a media server version that
+   supports it (see the documentation about recording codecs). Older servers 
+   do
+   not know about it and may silently ignore it, recording with the default
+   codec of the container.
+ </p></td>
+        </tr>
+
+    
     </tbody>
 </table>
 
@@ -557,7 +636,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="node_modules_kurento-client-elements_lib_RecorderEndpoint.js.html">node_modules/kurento-client-elements/lib/RecorderEndpoint.js</a>, <a href="node_modules_kurento-client-elements_lib_RecorderEndpoint.js.html#line341">line 341</a>
+        <a href="node_modules_kurento-client-elements_lib_RecorderEndpoint.js.html">node_modules/kurento-client-elements/lib/RecorderEndpoint.js</a>, <a href="node_modules_kurento-client-elements_lib_RecorderEndpoint.js.html#line392">line 392</a>
     </li></ul></dd>
     
 
@@ -615,7 +694,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="node_modules_kurento-client-elements_lib_RecorderEndpoint.js.html">node_modules/kurento-client-elements/lib/RecorderEndpoint.js</a>, <a href="node_modules_kurento-client-elements_lib_RecorderEndpoint.js.html#line361">line 361</a>
+        <a href="node_modules_kurento-client-elements_lib_RecorderEndpoint.js.html">node_modules/kurento-client-elements/lib/RecorderEndpoint.js</a>, <a href="node_modules_kurento-client-elements_lib_RecorderEndpoint.js.html#line414">line 414</a>
     </li></ul></dd>
     
 

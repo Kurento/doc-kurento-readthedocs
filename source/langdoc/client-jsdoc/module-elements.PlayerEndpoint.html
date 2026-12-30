@@ -468,6 +468,21 @@
                  greatly reduces the CPU load.
                </p>
                <p>
+                 Sources with B-frames (common in H.264/H.265 files made by 
+                 non-realtime
+                 encoders) are not recommended for real-time use of this 
+                 mode, because frame
+                 reordering adds latency. When the container provides 
+                 decoding timestamps
+                 (e.g. MP4 or MPEG-TS) such sources are passed through 
+                 without dropping
+                 frames. With containers or protocols that only provide 
+                 presentation
+                 timestamps (e.g. Matroska/WebM or RTSP) B-frames are not 
+                 supported, and
+                 frames may be dropped.
+               </p>
+               <p>
                  Keep in mind that if this property is enabled, the original 
                  source media MUST
                  already be in a format that is compatible with the 
@@ -540,7 +555,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="node_modules_kurento-client-elements_lib_PlayerEndpoint.js.html">node_modules/kurento-client-elements/lib/PlayerEndpoint.js</a>, <a href="node_modules_kurento-client-elements_lib_PlayerEndpoint.js.html#line433">line 433</a>
+        <a href="node_modules_kurento-client-elements_lib_PlayerEndpoint.js.html">node_modules/kurento-client-elements/lib/PlayerEndpoint.js</a>, <a href="node_modules_kurento-client-elements_lib_PlayerEndpoint.js.html#line448">line 448</a>
     </li></ul></dd>
     
 
@@ -598,7 +613,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="node_modules_kurento-client-elements_lib_PlayerEndpoint.js.html">node_modules/kurento-client-elements/lib/PlayerEndpoint.js</a>, <a href="node_modules_kurento-client-elements_lib_PlayerEndpoint.js.html#line453">line 453</a>
+        <a href="node_modules_kurento-client-elements_lib_PlayerEndpoint.js.html">node_modules/kurento-client-elements/lib/PlayerEndpoint.js</a>, <a href="node_modules_kurento-client-elements_lib_PlayerEndpoint.js.html#line468">line 468</a>
     </li></ul></dd>
     
 

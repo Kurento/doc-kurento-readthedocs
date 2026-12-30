@@ -33,7 +33,7 @@ loadScripts(document, 'script');</script>
 <li><a href="search.html">Search</a></li>
 <li><a href="help-doc.html#index">Help</a></li>
 </ul>
-<div class="about-language"><b>Kurento Client 7.3.1-SNAPSHOT</b></div>
+<div class="about-language"><b>Kurento Client 7.4.0</b></div>
 </div>
 </div>
 <div class="sub-nav">
@@ -390,6 +390,8 @@ done.</div>
 <div class="block">Codec used for transmission of audio.</div>
 </dd>
 <dt><a href="org/kurento/client/FilterType.html#AUTODETECT" class="member-name-link">AUTODETECT</a> - Enum constant in enum class org.kurento.client.<a href="org/kurento/client/FilterType.html" title="enum class in org.kurento.client">FilterType</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="org/kurento/client/RecorderVideoCodec.html#AV1" class="member-name-link">AV1</a> - Enum constant in enum class org.kurento.client.<a href="org/kurento/client/RecorderVideoCodec.html" title="enum class in org.kurento.client">RecorderVideoCodec</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/kurento/client/VideoCodec.html#AV1" class="member-name-link">AV1</a> - Enum constant in enum class org.kurento.client.<a href="org/kurento/client/VideoCodec.html" title="enum class in org.kurento.client">VideoCodec</a></dt>
 <dd>&nbsp;</dd>
@@ -852,6 +854,8 @@ done.</div>
 <dd>
 <div class="block">Event fired when a new data channel is created.</div>
 </dd>
+<dt><a href="org/kurento/client/RecorderVideoCodec.html#DEFAULT" class="member-name-link">DEFAULT</a> - Enum constant in enum class org.kurento.client.<a href="org/kurento/client/RecorderVideoCodec.html" title="enum class in org.kurento.client">RecorderVideoCodec</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="org/kurento/client/KurentoClient.html#destroy()" class="member-name-link">destroy()</a> - Method in class org.kurento.client.<a href="org/kurento/client/KurentoClient.html" title="class in org.kurento.client">KurentoClient</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/kurento/client/MediaElement.html#disconnect(org.kurento.client.MediaElement)" class="member-name-link">disconnect(MediaElement)</a> - Method in interface org.kurento.client.<a href="org/kurento/client/MediaElement.html" title="interface in org.kurento.client">MediaElement</a></dt>
@@ -2852,7 +2856,11 @@ done.</div>
 </dl>
 <h2 class="title" id="I:H">H</h2>
 <dl class="index">
+<dt><a href="org/kurento/client/RecorderVideoCodec.html#H264" class="member-name-link">H264</a> - Enum constant in enum class org.kurento.client.<a href="org/kurento/client/RecorderVideoCodec.html" title="enum class in org.kurento.client">RecorderVideoCodec</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="org/kurento/client/VideoCodec.html#H264" class="member-name-link">H264</a> - Enum constant in enum class org.kurento.client.<a href="org/kurento/client/VideoCodec.html" title="enum class in org.kurento.client">VideoCodec</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="org/kurento/client/RecorderVideoCodec.html#H265" class="member-name-link">H265</a> - Enum constant in enum class org.kurento.client.<a href="org/kurento/client/RecorderVideoCodec.html" title="enum class in org.kurento.client">RecorderVideoCodec</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/kurento/client/VideoCodec.html#H265" class="member-name-link">H265</a> - Enum constant in enum class org.kurento.client.<a href="org/kurento/client/VideoCodec.html" title="enum class in org.kurento.client">VideoCodec</a></dt>
 <dd>&nbsp;</dd>
@@ -3474,6 +3482,10 @@ done.</div>
 </dd>
 <dt><a href="org/kurento/client/RecorderEndpoint.Builder.html" class="type-name-link" title="class in org.kurento.client">RecorderEndpoint.Builder</a> - Class in <a href="org/kurento/client/package-summary.html">org.kurento.client</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/kurento/client/RecorderVideoCodec.html" class="type-name-link" title="enum class in org.kurento.client">RecorderVideoCodec</a> - Enum Class in <a href="org/kurento/client/package-summary.html">org.kurento.client</a></dt>
+<dd>
+<div class="block">Video codec to be stored in the recording file of a <a href="org/kurento/client/RecorderEndpoint.html" title="interface in org.kurento.client"><code>RecorderEndpoint</code></a>.</div>
+</dd>
 <dt><a href="org/kurento/client/RecordingEvent.html" class="type-name-link" title="class in org.kurento.client">RecordingEvent</a> - Class in <a href="org/kurento/client/package-summary.html">org.kurento.client</a></dt>
 <dd>
 <div class="block">Fired when the recoding effectively starts.</div>
@@ -5375,6 +5387,10 @@ done.</div>
 <dd>
 <div class="block">Returns the enum constant of this class with the specified name.</div>
 </dd>
+<dt><a href="org/kurento/client/RecorderVideoCodec.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - Static method in enum class org.kurento.client.<a href="org/kurento/client/RecorderVideoCodec.html" title="enum class in org.kurento.client">RecorderVideoCodec</a></dt>
+<dd>
+<div class="block">Returns the enum constant of this class with the specified name.</div>
+</dd>
 <dt><a href="org/kurento/client/RTCDataChannelState.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - Static method in enum class org.kurento.client.<a href="org/kurento/client/RTCDataChannelState.html" title="enum class in org.kurento.client">RTCDataChannelState</a></dt>
 <dd>
 <div class="block">Returns the enum constant of this class with the specified name.</div>
@@ -5478,6 +5494,11 @@ the order they are declared.</div>
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
 </dd>
+<dt><a href="org/kurento/client/RecorderVideoCodec.html#values()" class="member-name-link">values()</a> - Static method in enum class org.kurento.client.<a href="org/kurento/client/RecorderVideoCodec.html" title="enum class in org.kurento.client">RecorderVideoCodec</a></dt>
+<dd>
+<div class="block">Returns an array containing the constants of this enum class, in
+the order they are declared.</div>
+</dd>
 <dt><a href="org/kurento/client/RTCDataChannelState.html#values()" class="member-name-link">values()</a> - Static method in enum class org.kurento.client.<a href="org/kurento/client/RTCDataChannelState.html" title="enum class in org.kurento.client">RTCDataChannelState</a></dt>
 <dd>
 <div class="block">Returns an array containing the constants of this enum class, in
@@ -5557,7 +5578,11 @@ the order they are declared.</div>
 </dd>
 <dt><a href="org/kurento/client/DSCPValue.html#VOICEADMIT" class="member-name-link">VOICEADMIT</a> - Enum constant in enum class org.kurento.client.<a href="org/kurento/client/DSCPValue.html" title="enum class in org.kurento.client">DSCPValue</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/kurento/client/RecorderVideoCodec.html#VP8" class="member-name-link">VP8</a> - Enum constant in enum class org.kurento.client.<a href="org/kurento/client/RecorderVideoCodec.html" title="enum class in org.kurento.client">RecorderVideoCodec</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="org/kurento/client/VideoCodec.html#VP8" class="member-name-link">VP8</a> - Enum constant in enum class org.kurento.client.<a href="org/kurento/client/VideoCodec.html" title="enum class in org.kurento.client">VideoCodec</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="org/kurento/client/RecorderVideoCodec.html#VP9" class="member-name-link">VP9</a> - Enum constant in enum class org.kurento.client.<a href="org/kurento/client/RecorderVideoCodec.html" title="enum class in org.kurento.client">RecorderVideoCodec</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/kurento/client/VideoCodec.html#VP9" class="member-name-link">VP9</a> - Enum constant in enum class org.kurento.client.<a href="org/kurento/client/VideoCodec.html" title="enum class in org.kurento.client">VideoCodec</a></dt>
 <dd>&nbsp;</dd>
@@ -5695,6 +5720,10 @@ the order they are declared.</div>
 <dt><a href="org/kurento/client/WebRtcEndpoint.Builder.html#withQosDscp(org.kurento.client.DSCPValue)" class="member-name-link">withQosDscp(DSCPValue)</a> - Method in class org.kurento.client.<a href="org/kurento/client/WebRtcEndpoint.Builder.html" title="class in org.kurento.client">WebRtcEndpoint.Builder</a></dt>
 <dd>
 <div class="block">Sets a value for qosDscp in Builder for WebRtcEndpoint.</div>
+</dd>
+<dt><a href="org/kurento/client/RecorderEndpoint.Builder.html#withVideoCodec(org.kurento.client.RecorderVideoCodec)" class="member-name-link">withVideoCodec(RecorderVideoCodec)</a> - Method in class org.kurento.client.<a href="org/kurento/client/RecorderEndpoint.Builder.html" title="class in org.kurento.client">RecorderEndpoint.Builder</a></dt>
+<dd>
+<div class="block">Sets a value for videoCodec in Builder for RecorderEndpoint.</div>
 </dd>
 <dt><a href="org/kurento/client/Composite.Builder.html#withWidth(int)" class="member-name-link">withWidth(int)</a> - Method in class org.kurento.client.<a href="org/kurento/client/Composite.Builder.html" title="class in org.kurento.client">Composite.Builder</a></dt>
 <dd>

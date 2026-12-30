@@ -35,7 +35,7 @@ loadScripts(document, 'script');</script>
 <li><a href="../../../search.html">Search</a></li>
 <li><a href="../../../help-doc.html#class">Help</a></li>
 </ul>
-<div class="about-language"><b>Kurento Client 7.3.1-SNAPSHOT</b></div>
+<div class="about-language"><b>Kurento Client 7.4.0</b></div>
 </div>
 </div>
 <div class="sub-nav">
@@ -70,6 +70,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#with(java.lang.String,java.lang.Object)" tabindex="0">with(String, Object)</a></li>
 <li><a href="#withMediaProfile(org.kurento.client.MediaProfileSpecType)" tabindex="0">withMediaProfile(MediaProfileSpecType)</a></li>
 <li><a href="#stopOnEndOfStream()" tabindex="0">stopOnEndOfStream()</a></li>
+<li><a href="#withVideoCodec(org.kurento.client.RecorderVideoCodec)" tabindex="0">withVideoCodec(RecorderVideoCodec)</a></li>
 </ol>
 </li>
 </ol>
@@ -150,6 +151,11 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="RecorderEndpoint.Builder.html" title="class in org.kurento.client">RecorderEndpoint.Builder</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withProperties(org.kurento.client.Properties)" class="member-name-link">withProperties</a><wbr>(<a href="Properties.html" title="class in org.kurento.client">Properties</a>&nbsp;properties)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="RecorderEndpoint.Builder.html" title="class in org.kurento.client">RecorderEndpoint.Builder</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withVideoCodec(org.kurento.client.RecorderVideoCodec)" class="member-name-link">withVideoCodec</a><wbr>(<a href="RecorderVideoCodec.html" title="enum class in org.kurento.client">RecorderVideoCodec</a>&nbsp;videoCodec)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets a value for videoCodec in Builder for RecorderEndpoint.</div>
+</div>
 </div>
 </div>
 </div>
@@ -258,6 +264,61 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RecorderEndpoint.Builder.html" title="class in org.kurento.client">RecorderEndpoint.Builder</a></span>&nbsp;<span class="element-name">stopOnEndOfStream</span>()</div>
 <div class="block">Forces the recorder endpoint to finish processing data when an End Of Stream (EOS) is detected in the stream</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="withVideoCodec(org.kurento.client.RecorderVideoCodec)">
+<h3>withVideoCodec</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RecorderEndpoint.Builder.html" title="class in org.kurento.client">RecorderEndpoint.Builder</a></span>&nbsp;<span class="element-name">withVideoCodec</span><wbr><span class="parameters">(<a href="RecorderVideoCodec.html" title="enum class in org.kurento.client">RecorderVideoCodec</a>&nbsp;videoCodec)</span></div>
+<div class="block">Sets a value for videoCodec in Builder for RecorderEndpoint.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>videoCodec</code> - Selects the video codec that will be stored in the recording file, independently of the container chosen with <code>mediaProfile</code>.
+      <p>
+        If this parameter is not provided (or if it is <code>DEFAULT</code>), the
+        server applies its default behavior, which currently is to use the default
+        codec of the container: H264 for MP4 and MKV, VP8 for WEBM. The
+        <code>_VIDEO_ONLY</code> profiles behave like their full counterparts, and the
+        <code>_AUDIO_ONLY</code> profiles ignore this parameter, because they do not
+        store any video. The value <code>DEFAULT</code> is valid with every profile.
+      </p>
+      <p>These are the valid combinations of container and codec:</p>
+      <table>
+        <caption>Valid combinations of container and video codec</caption>
+        <tr><th>Container</th><th>H264</th><th>H265</th><th>VP8</th><th>VP9</th><th>AV1</th></tr>
+        <tr><td>MP4</td><td>yes</td><td>yes</td><td>no</td><td>no</td><td>yes</td></tr>
+        <tr><td>MKV</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
+        <tr><td>WEBM</td><td>no</td><td>no</td><td>yes</td><td>yes</td><td>yes</td></tr>
+        <tr><td>FLV, JPEG_VIDEO_ONLY, KURENTO_SPLIT_RECORDER</td><td colspan='5'>the parameter is not supported</td></tr>
+      </table>
+      <p>
+        VP9 is not supported in MP4: use WEBM or MKV to record VP9.
+      </p>
+      <p>
+        Requesting an invalid combination makes the constructor fail with a
+        <code>MEDIA_OBJECT_ILLEGAL_PARAM_ERROR</code> error.
+      </p>
+      <p>
+        If the codec of the incoming media is the same as <code>videoCodec</code>, the
+        video is stored as-is, without being decoded or encoded again
+        (<i>passthrough</i>). Otherwise, the media is transcoded to the requested
+        codec, which incurs in noticeable CPU load.
+      </p>
+      <p>
+        H265 is stored in the <code>hvc1</code> format, which can be played by Safari
+        and QuickTime. Be aware that H265 is subject to patent licensing, and that
+        transcoding to H265 requires the x265 encoder to be available in the media
+        server.
+      </p>
+      <p>
+        <strong>NOTE:</strong> This parameter requires a media server version that
+        supports it (see the documentation about recording codecs). Older servers do
+        not know about it and may silently ignore it, recording with the default
+        codec of the container.
+      </p></dd>
+</dl>
 </div>
 </section>
 </li>

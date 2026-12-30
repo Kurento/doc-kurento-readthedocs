@@ -35,7 +35,7 @@ loadScripts(document, 'script');</script>
 <li><a href="../../../search.html">Search</a></li>
 <li><a href="../../../help-doc.html#class">Help</a></li>
 </ul>
-<div class="about-language"><b>Kurento Client 7.3.1-SNAPSHOT</b></div>
+<div class="about-language"><b>Kurento Client 7.4.0</b></div>
 </div>
 </div>
 <div class="sub-nav">
@@ -233,6 +233,15 @@ loadScripts(document, 'script');</script>
                 operation could have a severe effect on stability, because lost video
                 keyframes will not be regenerated; however, not having to encode the video
                 greatly reduces the CPU load.
+              </p>
+              <p>
+                Sources with B-frames (common in H.264/H.265 files made by non-realtime
+                encoders) are not recommended for real-time use of this mode, because frame
+                reordering adds latency. When the container provides decoding timestamps
+                (e.g. MP4 or MPEG-TS) such sources are passed through without dropping
+                frames. With containers or protocols that only provide presentation
+                timestamps (e.g. Matroska/WebM or RTSP) B-frames are not supported, and
+                frames may be dropped.
               </p>
               <p>
                 Keep in mind that if this property is enabled, the original source media MUST

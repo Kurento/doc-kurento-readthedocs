@@ -4,7 +4,7 @@ Troubleshooting Issues
 
 If you are facing an issue with Kurento Media Server, follow this basic check list:
 
-* **Step 1**: Test with the **latest version** of Kurento Media Server: **7.3.0**. Follow the installation instructions here: :doc:`/user/installation`.
+* **Step 1**: Test with the **latest version** of Kurento Media Server: **7.4.0**. Follow the installation instructions here: :doc:`/user/installation`.
 
 * **Step 2**: Test with the latest (unreleased) changes by installing a nightly version: :doc:`/user/installation_dev`.
 
@@ -31,7 +31,7 @@ Media Server Crashes
 
 We want Kurento to be as stable as possible! When you notice a server crash, it's a good time to report a bug so we can know about the issue. But before that, you need to check a couple things:
 
-1. Make sure that you are running the **latest version** of Kurento Media Server: **7.3.0**.
+1. Make sure that you are running the **latest version** of Kurento Media Server: **7.4.0**.
 2. Have :ref:`debug symbols installed <dev-dbg>`. Otherwise, *your bug report won't be useful*.
 
 Then, please provide us with information about the crash:
@@ -199,7 +199,7 @@ then KMS is hitting resource limits imposed by the Kernel. The 2 most common rea
 
    Check the running stats of your operating system, to see if the KMS process is being limited to the default 1024 file/device handles (*ulimit*), and increase that number.
 
-   For local installations (:ref:`with apt-get install <installation-local>`), you can edit the file ``/etc/default/kurento-media-server`` to raise either of the *DAEMON_MAX_FILES* and/or *DAEMON_MAX_THREADS* and see if this solves the issue. For other installation methods such as Docker, you will need to use tool-specific mechanisms to change resource limits, like running with ``docker run --ulimit``.
+   For local installations (:ref:`with apt-get install <installation-local>`), you can edit the file ``/etc/default/kurento-media-server`` to raise either of the *DAEMON_MAX_FILES* and/or *DAEMON_MAX_THREADS* and see if this solves the issue. For other installation methods such as Docker, you will need to use tool-specific mechanisms to change resource limits, like running with ``docker run --ulimit`` (see :ref:`faq-docker-ulimit`).
 
    If **systemd** is configured, it might also be applying its own limit on process resources; for example you can check how many threads are being used by Kurento and what is the maximum, with these commands:
 
