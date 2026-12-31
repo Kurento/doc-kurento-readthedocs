@@ -30,7 +30,7 @@ author = 'Kurento'
 # built documents.
 
 # The short X.Y version.
-version = '7.4'
+version = '7.5-dev'
 
 # The full version, including alpha/beta/rc tags.
 release = version
